@@ -71,6 +71,10 @@ int getFuelConso() {
       return 40;
     case "C152":
       return 25;
+    case "C172":
+      return 35;
+    case "SF28":
+      return 15;
     default:
       return 0;
   }

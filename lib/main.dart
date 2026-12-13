@@ -40,7 +40,7 @@ String arrArpt = "";
 String rerouting1 = "";
 String rerouting2 = "";
 
-const planeTypes = {"DR400-120", "DR400-140B", "TB10", "C152"};
+const planeTypes = {"DR400-120", "DR400-140B", "TB10", "C152", "C172", "SF28"};
 String chosenAircraft = planeTypes.first;
 
 String personalFolder = "default";

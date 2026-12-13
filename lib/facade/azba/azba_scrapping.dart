@@ -24,10 +24,10 @@ Future<int> scrapPdfAllAzba(String dep, String arr) async {
     return 1;
   }
 
-  String data = "?date=$formatedDateLastMonth&page=1&itemsPerPage=800";
+  String data = "?network=1&page=1&itemsPerPage=800"; //TODO: use date filter
 
   String urlStr =
-      'https://bo-prod-sofia-vac.sia-france.fr/api/v2/r_t_b_as$data';
+      'https://bo-prod-sofia-vac.sia-france.fr/api/v3/r_t_b_as$data';
 
   String auth = generateAuth(secretCode, urlStr, "");
   var headers = {
@@ -59,7 +59,7 @@ Future<int> scrapPdfAllAzba(String dep, String arr) async {
 
 Future<String?> scrapDate(String secretCode) async {
   String urlStr =
-      'https://bo-prod-sofia-vac.sia-france.fr/api/v2/custom/currentDate';
+      'https://bo-prod-sofia-vac.sia-france.fr/api/v3/custom/currentDate';
 
   String auth = generateAuth(secretCode, urlStr, "");
   var headers = {
@@ -77,7 +77,7 @@ Future<String?> scrapDate(String secretCode) async {
 
 Future<String?> scrapSecretCode() async {
   http.Response resJs = await http.get(Uri.parse(
-      'https://www.sia.aviation-civile.gouv.fr/azbaEx/main-es2018.1c6b61117dac55ea1e57.js'));
+      'https://bo-prod-sofia-vac.sia-france.fr/azbaEx/main.07a62d8b890154fd.js'));
   if (resJs.success) {
     RegExp exp = RegExp(r'share_secret:"([^"]+)"');
     return exp.firstMatch(resJs.body)?[1];
